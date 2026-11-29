@@ -46,5 +46,8 @@
     { "pattern": "anton.miami", "custom_domain": true },
     { "pattern": "www.anton.miami", "custom_domain": true }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Production stays off workers.dev; Previews get <preview>-anton-miami.avguchenko.workers.dev.
+  "workers_dev": false,
+  "preview_urls": true
 }
