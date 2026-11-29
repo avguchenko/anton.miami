@@ -30,8 +30,18 @@
       "WEIGHTS": "1,1",
       "EXPERIMENT": "preview",
       "POSTHOG_REGION": "us"
-    }
+    },
+    // Separate KV for previews, so preview testing never touches the real /partner data.
+    "kv_namespaces": [
+      { "binding": "PARTNER", "id": "df46be4a9b9e471693ac5e7cc4ce55df" }
+    ]
   },
+  // /partner: rendered private plan (uploaded by scripts/partner-upload.mjs, never in git)
+  // and per-IP codeword attempt counters. Secrets PARTNER_CODEWORD and PARTNER_COOKIE_KEY
+  // are set with `wrangler secret put` (and `wrangler preview secret put` for previews).
+  "kv_namespaces": [
+    { "binding": "PARTNER", "id": "292d07c2303e4b56b11bf20cdd998f5a" }
+  ],
   "routes": [
     { "pattern": "anton.miami", "custom_domain": true },
     { "pattern": "www.anton.miami", "custom_domain": true }

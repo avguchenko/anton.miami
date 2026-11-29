@@ -305,6 +305,26 @@ by itself; only these steps do:
    without any accounts in the app.
 4. The local data doesn't move over by itself; ask for an export/import when you get there.
 
+## /partner (private page)
+
+`anton.miami/partner` is a codeword-gated page for one reader (`src/partner.js`). The Worker checks
+the codeword on the server (constant-time, about 5 tries per IP per 15 minutes), then sets a signed
+`HttpOnly` cookie scoped to `/partner` for 30 days. Responses are `noindex` and `no-store`, and
+`robots.txt` disallows the path.
+
+The page's content is **not in this repo**: it's rendered from a Markdown file kept outside the repo
+and stored in Workers KV (`PARTNER` binding; previews use their own namespace).
+
+| | |
+|---|---|
+| `npx wrangler secret put PARTNER_CODEWORD` | set the codeword (production) |
+| `npx wrangler secret put PARTNER_COOKIE_KEY` | set the cookie signing key (long random string) |
+| `npx wrangler preview secret put <NAME>` | same, for preview deployments |
+| `npm run partner:upload` | render `~/private/partner-plan-cory.md` and upload it to production KV |
+| `npm run partner:upload:preview` | same, to the preview KV namespace |
+
+Rotating `PARTNER_COOKIE_KEY` signs everyone out.
+
 ## License
 
 Borrow freely. The **code** (Worker, tracking, scripts) is [MIT](LICENSE). The **page designs**
