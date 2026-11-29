@@ -5,7 +5,10 @@
 //  /?v=<name>        -> force a variant for previewing (not stored, flagged as preview)
 //  /ingest/*         -> first-party proxy to PostHog, so ad blockers don't drop data
 //  /variants/<name>/ -> direct preview of a variant (noindex, flagged as preview)
+//  /partner          -> private, codeword-gated page (see src/partner.js)
 //  anything else     -> static assets from ./public
+
+import { isPartnerPath, handlePartner } from './partner.js';
 
 const ASSIGN_COOKIE = 'am_ab';   // "<experiment>:<variant>"
 const VISITOR_COOKIE = 'am_vid'; // anonymous visitor id, shared with PostHog as distinct_id
@@ -19,6 +22,10 @@ export default {
     if (url.hostname.startsWith('www.')) {
       url.hostname = url.hostname.slice(4);
       return Response.redirect(url.toString(), 301);
+    }
+
+    if (isPartnerPath(url.pathname)) {
+      return handlePartner(request, env);
     }
 
     if (url.pathname.startsWith('/ingest/') || url.pathname === '/ingest') {
